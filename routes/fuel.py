@@ -36,6 +36,10 @@ def plan_fuel_stops(stations, total_distance_miles):
         if gallons_to_buy > 0.01:
             stops.append({
                 "name": station["name"],
+                "city": station.get("city", ""),
+                "state": station.get("state", ""),
+                "lat": station.get("lat"),
+                "lon": station.get("lon"),
                 "mile": station["mile"],
                 "price": station["price"],
                 "gallons": gallons_to_buy,

@@ -1,5 +1,5 @@
 import time
-
+from django.shortcuts import render
 from django.http import JsonResponse
 
 from .corridor import stations_near_route
@@ -58,3 +58,6 @@ def route_view(request):
         "external_api_calls": 1,
     },
 })
+
+def map_view(request):
+    return render(request, "routes/map.html")
