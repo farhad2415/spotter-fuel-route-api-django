@@ -58,37 +58,25 @@
         const routeLine = L.geoJSON(data.route_geojson).addTo(map);
         map.fitBounds(routeLine.getBounds());
 
-        data.stops.forEach(stop => {
-          if (stop.lat && stop.lon) {
-            L.marker([stop.lat, stop.lon])
-              .addTo(map)
-              .bindPopup(
-                `<b>${stop.name}</b><br>${stop.city}, ${stop.state}<br>` +
-                `Mile ${stop.mile}<br>$${stop.price}/gal<br>` +
-                `Buy ${stop.gallons} gal = $${stop.cost}`
-              );
-          }
-        });
-      });
-  </script>
-  <script>
-    const stopsDiv = document.getElementById("stops");
-    data.stops.forEach((stop, index) => {
-    const card = document.createElement("div");
-    card.className = "stop";
-    card.innerHTML =
-        `<b>${index + 1}. ${stop.name}</b>` +
-        `${stop.city}, ${stop.state}<br>` +
-        `Mile ${stop.mile} | $${stop.price}/gal<br>` +
-        `Buy ${stop.gallons} gal = $${stop.cost}`;
-    stopsDiv.appendChild(card);
+        const stopsDiv = document.getElementById("stops");
 
-    if (stop.lat && stop.lon) {
-        L.marker([stop.lat, stop.lon])
-        .addTo(map)
-        .bindTooltip(String(index + 1), { permanent: true });
-    }
-    });
+        data.stops.forEach((stop, index) => {
+            const card = document.createElement("div");
+            card.className = "stop";
+            card.innerHTML =
+                `<b>${index + 1}. ${stop.name}</b>` +
+                `${stop.city}, ${stop.state}<br>` +
+                `Mile ${stop.mile} | $${stop.price}/gal<br>` +
+                `Buy ${stop.gallons} gal = $${stop.cost}`;
+            stopsDiv.appendChild(card);
+
+            if (stop.lat && stop.lon) {
+                L.marker([stop.lat, stop.lon])
+                .addTo(map)
+                .bindTooltip(String(index + 1), { permanent: true });
+            }
+            });
+      });
   </script>
 </body>
 </html>
