@@ -13,15 +13,16 @@ def load_stations():
         for row in reader:
             station_id = row["OPIS Truckstop ID"]
             price = float(row["Retail Price"])
+            
 
             # TODO 1: station_id age theke thakle,
             #         shudhu dam kom hole replace koro
             if station_id not in stations or price < stations[station_id]["price"]:
                 stations[station_id] = {
                     "id": station_id,
-                    "name": row["Truckstop Name"],
-                    "city": row["City"],
-                    "state": row["State"],
+                    "name": row["Truckstop Name"].strip(),
+                    "city": row["City"].strip(),
+                    "state": row["State"].strip(),
                     "price": price,
                 }
 
@@ -52,3 +53,17 @@ def load_cities():
             cities[(name.lower(), state)] = (lat, lon)
 
     return cities
+
+def load_stations_with_coordinates():
+    cities = load_cities()
+    stations = []
+
+    for station in load_stations():
+        key = (station["city"].lower(), station["state"])
+        if key in cities:
+            lat, lon = cities[key]
+            station["lat"] = lat
+            station["lon"] = lon
+            stations.append(station)
+
+    return stations
