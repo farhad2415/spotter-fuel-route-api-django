@@ -33,7 +33,7 @@ def plan_fuel_stops(stations, total_distance_miles):
         gallons_to_buy = max(0, needed - fuel)
         fuel += gallons_to_buy
 
-        if gallons_to_buy > 0:
+        if gallons_to_buy > 0.01:
             stops.append({
                 "name": station["name"],
                 "mile": station["mile"],
