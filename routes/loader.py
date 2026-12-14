@@ -26,3 +26,30 @@ def load_stations():
                 }
 
     return list(stations.values())
+
+CITIES_PATH = Path(__file__).resolve().parent.parent / "data" / "us_place_national.txt"
+
+SUFFIXES = [" city", " town", " village", " CDP", " borough"]
+
+
+def load_cities():
+    cities = {}
+
+    with open(CITIES_PATH, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f, delimiter="|")
+
+        for row in reader:
+            name = row["NAME"].strip()
+            state = row["USPS"].strip()
+
+            # TODO 1: name-er shesh theke suffix bad dao
+            # hint: for suffix in SUFFIXES:
+            #           if name.endswith(suffix): ...
+
+            # TODO 2: lat, lon float-e nao
+            # hint: float(row["INTPTLAT"].strip())
+
+            # TODO 3: dictionary-te rakho
+            # cities[(name.lower(), state)] = (lat, lon)
+
+    return cities
