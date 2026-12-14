@@ -13,10 +13,6 @@ def load_stations():
         for row in reader:
             station_id = row["OPIS Truckstop ID"]
             price = float(row["Retail Price"])
-            
-
-            # TODO 1: station_id age theke thakle,
-            #         shudhu dam kom hole replace koro
             if station_id not in stations or price < stations[station_id]["price"]:
                 stations[station_id] = {
                     "id": station_id,
