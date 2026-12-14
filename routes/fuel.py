@@ -9,6 +9,19 @@ def plan_fuel_stops(stations, total_distance_miles):
     stops = []
 
     for i, station in enumerate(stations):
+        cheaper = find_cheaper_station(stations, i)
+
+        if cheaper:
+            target_mile = cheaper["mile"]
+        else:
+            target_mile = total_distance_miles
+
+        target_mile = min(target_mile, station["mile"] + MAX_RANGE_MILES)
+
+        needed = (target_mile - station["mile"]) / MPG
+        gallons_to_buy = max(0, needed - fuel)
+        fuel += gallons_to_buy
+
         if gallons_to_buy > 0:
             stops.append({
                 "name": station["name"],
@@ -17,18 +30,21 @@ def plan_fuel_stops(stations, total_distance_miles):
                 "gallons": gallons_to_buy,
                 "cost": gallons_to_buy * station["price"],
             })
-        # 1. Samne prothom sosta station khujo
-        # 2. Target hobe: sosta station, na hole destination,
-        #    kintu station["mile"] + 500 er beshi na
-        # 3. Target porjonto jete koto gallon lagbe hisab koro
-        # 4. Tank-e ja ache bad diye baki-ta keno
-        # 5. Porer station porjonto drive kore fuel komao
-        ...
 
+        # Porer station ba destination porjonto drive
+        if i + 1 < len(stations):
+            next_mile = stations[i + 1]["mile"]
+        else:
+            next_mile = total_distance_miles
+
+        if next_mile - station["mile"] > MAX_RANGE_MILES:
+            raise ValueError("No reachable fuel station")
+
+        fuel -= (next_mile - station["mile"]) / MPG
     return {
         "stops": stops,
-        "total_gallons": ...,
-        "total_cost": ...,
+        "total_gallons": sum(s["gallons"] for s in stops),
+        "total_cost": sum(s["cost"] for s in stops),
     }
 
 def find_cheaper_station(stations, current_index):

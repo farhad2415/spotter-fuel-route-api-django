@@ -16,7 +16,13 @@ def load_stations():
 
             # TODO 1: station_id age theke thakle,
             #         shudhu dam kom hole replace koro
-            # TODO 2: na thakle notun station dict-e rakho
-            #         name, city, state, price shoho
+            if station_id not in stations or price < stations[station_id]["price"]:
+                stations[station_id] = {
+                    "id": station_id,
+                    "name": row["Truckstop Name"],
+                    "city": row["City"],
+                    "state": row["State"],
+                    "price": price,
+                }
 
     return list(stations.values())
