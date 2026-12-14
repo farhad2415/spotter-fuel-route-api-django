@@ -5,6 +5,17 @@ MAX_RANGE_MILES = 500
 
 def plan_fuel_stops(stations, total_distance_miles):
     stations = sorted(stations, key=lambda s: s["mile"])
+    near_start = [s for s in stations if s["mile"] <= 25]
+    if near_start:
+        cheapest = min(near_start, key=lambda s: s["price"])
+        first = dict(cheapest)
+        first["mile"] = 0
+        stations = [first] + [s for s in stations if s["mile"] > 25]
+    elif stations:
+        # Kache station na thakle prothom station-er dam-e initial fuel
+        first = dict(stations[0])
+        first["mile"] = 0
+        stations = [first] + stations
     fuel = 0
     stops = []
 

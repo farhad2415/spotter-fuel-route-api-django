@@ -33,10 +33,14 @@ def route_view(request):
     start_lat, start_lon = CITIES[start_key]
     finish_lat, finish_lon = CITIES[finish_key]
 
-    route = get_route(start_lat, start_lon, finish_lat, finish_lon)    # TODO 2: candidates = stations_near_route(STATIONS, route["coordinates"])
-    # TODO 3: plan = plan_fuel_stops(candidates, route["distance_miles"])
+    route = get_route(start_lat, start_lon, finish_lat, finish_lon)
     candidates = stations_near_route(STATIONS, route["coordinates"])
     plan = plan_fuel_stops(candidates, route["distance_miles"])
+    for stop in plan["stops"]:
+        stop["mile"] = round(stop["mile"], 1)
+        stop["price"] = round(stop["price"], 3)
+        stop["gallons"] = round(stop["gallons"], 2)
+        stop["cost"] = round(stop["cost"], 2)
     return JsonResponse({
     "start": request.GET.get("start"),
     "finish": request.GET.get("finish"),
