@@ -49,3 +49,20 @@ Example response will be added after the endpoint is ready.
 The fuel price CSV has city and state, but no latitude/longitude.
 So station locations will be matched with an offline US cities dataset.
 This also helps keep external API calls low.
+
+## Tests
+
+Run tests:
+
+```bash
+python manage.py test
+```
+
+Test cases cover:
+
+- Cheaper station ahead: buy only enough fuel to reach it
+- Expensive station ahead: fill the tank at the cheaper station
+- Short route under 500 miles
+- Last stop: buy only enough fuel to finish the trip
+- No reachable fuel station: return an error
+- Duplicate fuel stations in CSV are removed
