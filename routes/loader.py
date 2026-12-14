@@ -36,20 +36,19 @@ def load_cities():
     cities = {}
 
     with open(CITIES_PATH, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f, delimiter="|")
-
+        reader = csv.DictReader(f, delimiter="\t")
+        reader.fieldnames = [name.strip() for name in reader.fieldnames]
         for row in reader:
             name = row["NAME"].strip()
             state = row["USPS"].strip()
 
-            # TODO 1: name-er shesh theke suffix bad dao
-            # hint: for suffix in SUFFIXES:
-            #           if name.endswith(suffix): ...
+            for suffix in SUFFIXES:
+                if name.endswith(suffix):
+                    name = name[: -len(suffix)]
+                    break
+            lat = float(row["INTPTLAT"].strip())
+            lon = float(row["INTPTLONG"].strip())
 
-            # TODO 2: lat, lon float-e nao
-            # hint: float(row["INTPTLAT"].strip())
-
-            # TODO 3: dictionary-te rakho
-            # cities[(name.lower(), state)] = (lat, lon)
+            cities[(name.lower(), state)] = (lat, lon)
 
     return cities
