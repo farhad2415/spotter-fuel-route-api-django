@@ -52,20 +52,20 @@ def stations_near_route(stations, coordinates, corridor_miles=25):
             for d_lon in (-1, 0, 1):
                 cell_stations = grid.get((cell_lat + d_lat, cell_lon + d_lon), [])
 
-            for station in cell_stations:
-                distance = haversine_miles(
-                    point["lat"], point["lon"],
-                    station["lat"], station["lon"],
-                )
+                for station in cell_stations:
+                    distance = haversine_miles(
+                        point["lat"], point["lon"],
+                        station["lat"], station["lon"],
+                    )
 
-                if distance > corridor_miles:
-                    continue
+                    if distance > corridor_miles:
+                        continue
 
-                existing = candidates.get(station["id"])
-                if existing is None or distance < existing["distance_from_route"]:
-                    candidate = dict(station)
-                    candidate["mile"] = point["mile"]
-                    candidate["distance_from_route"] = distance
-                    candidates[station["id"]] = candidate
+                    existing = candidates.get(station["id"])
+                    if existing is None or distance < existing["distance_from_route"]:
+                        candidate = dict(station)
+                        candidate["mile"] = point["mile"]
+                        candidate["distance_from_route"] = distance
+                        candidates[station["id"]] = candidate
 
     return sorted(candidates.values(), key=lambda s: s["mile"])
