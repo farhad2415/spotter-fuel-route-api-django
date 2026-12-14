@@ -7,7 +7,7 @@ def get_route(start_lat, start_lon, finish_lat, finish_lon):
     url = f"{OSRM_URL}/{start_lon},{start_lat};{finish_lon},{finish_lat}"
     response = requests.get(
         url,
-        params={"overview": "simplified", "geometries": "geojson"},
+        params={"overview": "full", "geometries": "geojson"},
         timeout=10,
     )
     response.raise_for_status()

@@ -51,7 +51,7 @@ def route_view(request):
     "total_cost": round(plan["total_cost"], 2),
     "route_geojson": {
         "type": "LineString",
-        "coordinates": route["coordinates"],
+        "coordinates": route["coordinates"][::15],
     },
     "meta": {
         "response_time_ms": round((time.time() - start_time) * 1000),
