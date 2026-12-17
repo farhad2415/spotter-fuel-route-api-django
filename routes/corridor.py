@@ -39,9 +39,10 @@ def build_grid(stations, cell_size=0.5):
         key = (int(station["lat"] / cell_size), int(station["lon"] / cell_size))
         grid.setdefault(key, []).append(station)
     return grid
-def stations_near_route(stations, coordinates, corridor_miles=25):
+def stations_near_route(stations, coordinates, corridor_miles=25, grid=None):
     sampled = sample_route(coordinates)
-    grid = build_grid(stations)
+    if grid is None:
+        grid = build_grid(stations)
     candidates = {}
 
     for point in sampled:

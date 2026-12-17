@@ -1,13 +1,16 @@
+from functools import lru_cache
 import requests
 
 OSRM_URL = "https://router.project-osrm.org/route/v1/driving"
+_SESSION = requests.Session()
 
 
+@lru_cache(maxsize=256)
 def get_route(start_lat, start_lon, finish_lat, finish_lon):
     url = f"{OSRM_URL}/{start_lon},{start_lat};{finish_lon},{finish_lat}"
-    response = requests.get(
+    response = _SESSION.get(
         url,
-        params={"overview": "full", "geometries": "geojson"},
+        params={"overview": "simplified", "geometries": "geojson"},
         timeout=10,
     )
     response.raise_for_status()

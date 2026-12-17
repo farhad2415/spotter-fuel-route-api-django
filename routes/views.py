@@ -2,13 +2,14 @@ import time
 from django.shortcuts import render
 from django.http import JsonResponse
 
-from .corridor import stations_near_route
+from .corridor import build_grid, stations_near_route
 from .fuel import plan_fuel_stops
 from .loader import load_cities, load_stations_with_coordinates
 from .routing import get_route
 
 CITIES = load_cities()
 STATIONS = load_stations_with_coordinates()
+STATION_GRID = build_grid(STATIONS)
 
 
 def parse_city(value):
@@ -34,7 +35,7 @@ def route_view(request):
     finish_lat, finish_lon = CITIES[finish_key]
     try:
         route = get_route(start_lat, start_lon, finish_lat, finish_lon)
-        candidates = stations_near_route(STATIONS, route["coordinates"])
+        candidates = stations_near_route(STATIONS, route["coordinates"], grid=STATION_GRID)
         plan = plan_fuel_stops(candidates, route["distance_miles"])
     except ValueError as error:
         return JsonResponse({"error": str(error)}, status=400)
